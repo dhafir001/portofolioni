@@ -1,0 +1,37 @@
+.quest{position:absolute;inset:0;pointer-events:none;z-index:3;font:400 clamp(22px,3.9vh,42px)/1 'Jersey 10',monospace;color:#fff3ca;text-align:center;text-shadow:2px 3px #291935}
+.quest :is(button,a){touch-action:manipulation;font:inherit;pointer-events:auto}
+.speech,.choices,.hp,.signal,.fight-tip,.quit{position:absolute;left:50%;translate:-50% 0}
+.speech{top:13.5%;background:#fff4c7;color:#251735;text-shadow:none;box-shadow:0 0 0 4px #311b37,0 6px #e6a663;padding:.38em .86em;white-space:nowrap}
+.speech:after{content:'';position:absolute;bottom:-.24em;left:47%;width:.61em;height:.61em;background:inherit;transform:rotate(45deg)}
+.choices{bottom:4.3%;display:grid;grid-template-columns:1fr 1.28fr;gap:10px;width:min(81vw,525px);font-size:clamp(20px,min(3.6vh,5.8vw),32px)}
+.reward .choices,.lost .choices{padding:12px 14px;background:#171637ed;box-shadow:0 0 0 3px #eab472,0 0 0 7px #2a223f}
+.reward .choices strong:before{content:"";display:block;width:64px;height:42px;margin:-35px auto 10px;background:linear-gradient(33deg,transparent 49%,#b96342 50% 53%,transparent 54%) left/50% 100% no-repeat,linear-gradient(-33deg,transparent 49%,#b96342 50% 53%,transparent 54%) right/50% 100% no-repeat,#ffdc8f;box-shadow:0 0 0 3px #542f41,0 5px #ffe8bf;animation:prize .43s steps(8)}
+@keyframes prize{from{transform:translateY(-90px) rotate(-18deg)}to{transform:none}}
+.choices strong{grid-column:1/-1;color:#fff3c0;font-size:1.28em;margin-bottom:.22em;font-weight:400}
+.choices :is(button,a),.quit{padding:.42em .18em;background:#aa3854;color:white;box-shadow:inset 0 0 0 3px #ffbd79,inset 0 0 0 6px #731b45,0 4px #271333;min-height:42px}
+.choices :is(button,a):nth-of-type(2):not(.plain),.choices a{background:#166567;box-shadow:inset 0 0 0 3px #86ffe6,inset 0 0 0 6px #114346,0 4px #271333}
+.choices .plain,.quit{background:#19172dd9;font-size:.79em;box-shadow:inset 0 0 0 2px #ffe39e;color:#ffdf8e}
+.secret .plain{grid-column:1/-1;justify-self:center;padding:.38em 1.2em}
+.choices :is(a,button):hover,.quit:hover{filter:brightness(1.27);transform:translateY(-2px)}
+.fight-pad{position:absolute;inset:0;cursor:crosshair;outline:none!important;touch-action:none!important;user-select:none}
+.hp{top:15%;display:flex;width:min(83vw,660px);justify-content:space-between;align-items:flex-start;font-size:.85em}
+.hp div{display:flex;flex-direction:column;align-items:flex-start;gap:5px;background:#181536d9;padding:.23em .48em .39em;border:2px solid #e99f64}
+.hp div+div{align-items:end}
+.hp b{font:700 .86em/1 Arial;color:#ff7787;letter-spacing:3px}
+.hp b i{color:#72556b;font-style:normal}
+.hp span{width:min(24vw,200px);height:.64em;margin:.11em 0;background:#5c274a}
+.hp span i{display:block;height:100%;background:#64eccb;transition:width .12s}
+.signal{bottom:15%;padding:.15em .45em;background:#151431c9;font-size:1.21em;white-space:nowrap;animation:impact .19s steps(3)}
+.counter{background:#ffcb49;color:#4d2132;text-shadow:none}
+.fight-tip{bottom:7%;width:min(64vw,615px);font-size:.73em;text-shadow:0 2px #28111a,2px 0 #28111a,-2px 0 #28111a,0 -2px #28111a}
+.quit{left:auto;right:3%;translate:0;bottom:3%;padding:.32em .7em;font-size:18px}
+@keyframes impact{from{scale:1.164}to{scale:1}}
+dialog.panel.cv-window{width:min(93vw,835px);padding:14px 18px;max-height:94svh}
+.cv-page{overflow:auto;max-height:calc(92svh - 148px);overscroll-behavior:contain}
+.cv-page img{width:100%;max-width:none}
+.cv-page.enlarged img{width:max(140%,850px)}
+.cv-actions{display:flex;justify-content:space-between;gap:.5em;padding:12px 0;font:clamp(17px,4vw,25px)/1 var(--pixel);color:#8affe0}
+.cv-actions a:last-child{color:#ffda68}
+@media(max-width:600px){.choices{bottom:9.5%}.hp{top:12.5%}.fight-tip{bottom:9.4%;font-size:16px;width:84vw}.quest .quit{bottom:1.5%;min-height:36px}.speech{top:14%}.signal{bottom:16%}}
+@media(max-height:520px){.choices{bottom:3%;gap:5px}.choices :is(button,a){min-height:31px;padding:.31em}.speech{top:13%}.fight-tip{bottom:4%}.hp{top:14%}.signal{bottom:10%}}
+@media(prefers-reduced-motion:reduce){.signal,.reward .choices strong:before{animation:none}}
